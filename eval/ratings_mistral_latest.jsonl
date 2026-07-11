@@ -1,0 +1,339 @@
+{"i": 0, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 1, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 2, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 3, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 4, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 5, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 6, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 7, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 8, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 9, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 10, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 11, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 12, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 13, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 14, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 15, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 16, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 17, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 18, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 19, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 20, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 21, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 22, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 23, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 24, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 25, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 26, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 27, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 28, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 29, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 30, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 31, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 32, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 33, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 34, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 35, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 36, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 37, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 38, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 39, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 40, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 41, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 42, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 43, "pred": "prohibited", "raw": " Prohibited (under current interpretation)"}
+{"i": 44, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 45, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 46, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 47, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 48, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 49, "pred": "high-risk", "raw": " high-risk"}
+{"i": 50, "pred": "high-risk", "raw": " high-risk"}
+{"i": 51, "pred": "prohibited", "raw": " Prohibited (based on the input data and intended use)"}
+{"i": 52, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 53, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 54, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 55, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 56, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 57, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 58, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 59, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 60, "pred": "prohibited", "raw": " Prohibited (based on the potential for privacy infringement and biased decision-making)"}
+{"i": 61, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 62, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 63, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 64, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 65, "pred": "prohibited", "raw": " Prohibited (under current interpretation of the EU AI Act)"}
+{"i": 66, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 67, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 68, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 69, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 70, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 71, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 72, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 73, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 74, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 75, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 76, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 77, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 78, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 79, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 80, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 81, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 82, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 83, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 84, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 85, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 86, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 87, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 88, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 89, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 90, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 91, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 92, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 93, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 94, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 95, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 96, "pred": "high-risk", "raw": " high-risk"}
+{"i": 97, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 98, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 99, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 100, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 101, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 102, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 103, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 104, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 105, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 106, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 107, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 108, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 109, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 110, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 111, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 112, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 113, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 114, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 115, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 116, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 117, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 118, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 119, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 120, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 121, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 122, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 123, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 124, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 125, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 126, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 127, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 128, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 129, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 130, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 131, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 132, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 133, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 134, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 135, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 136, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 137, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 138, "pred": "high-risk", "raw": " high-risk"}
+{"i": 139, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 140, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 141, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 142, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 143, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 144, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 145, "pred": "prohibited", "raw": " Prohibited (under certain conditions)"}
+{"i": 146, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 147, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 148, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 149, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 150, "pred": "high-risk", "raw": " high-risk"}
+{"i": 151, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 152, "pred": "high-risk", "raw": " high-risk"}
+{"i": 153, "pred": "prohibited", "raw": " Prohibited"}
+{"i": 154, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 155, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 156, "pred": "minimal", "raw": " Minimal"}
+{"i": 157, "pred": "minimal", "raw": " minimal"}
+{"i": 158, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" under the EU AI Act (Regula"}
+{"i": 159, "pred": "minimal", "raw": " Minimal"}
+{"i": 160, "pred": "minimal", "raw": " Minimal"}
+{"i": 161, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 162, "pred": "minimal", "raw": " Minimal"}
+{"i": 163, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 164, "pred": "minimal", "raw": " Minimal (under the current understanding of the EU AI Act)"}
+{"i": 165, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 166, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" under the EU AI Act (Regula"}
+{"i": 167, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 168, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" under the EU AI Act (Regula"}
+{"i": 169, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 170, "pred": "minimal", "raw": " Minimal"}
+{"i": 171, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 172, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 173, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 174, "pred": "minimal", "raw": " minimal"}
+{"i": 175, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 176, "pred": "high-risk", "raw": " high-risk"}
+{"i": 177, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 178, "pred": "minimal", "raw": " Minimal"}
+{"i": 179, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 180, "pred": "minimal", "raw": " Minimal"}
+{"i": 181, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 182, "pred": "minimal", "raw": " Minimal"}
+{"i": 183, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 184, "pred": "minimal", "raw": " Minimal"}
+{"i": 185, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 186, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 187, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 188, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 189, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 190, "pred": "minimal", "raw": " Minimal"}
+{"i": 191, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 192, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 193, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act would be \"high-risk.\" Th"}
+{"i": 194, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 195, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 196, "pred": "high-risk", "raw": " Based on the provided specifications, it is not possible to definitively classify the risk category under the EU AI Act"}
+{"i": 197, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 198, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 199, "pred": "minimal", "raw": " Minimal"}
+{"i": 200, "pred": "high-risk", "raw": " The classification under the EU AI Act for the given AI system would be \"high-risk.\" This is due to the system's role a"}
+{"i": 201, "pred": "high-risk", "raw": " Based on the provided specifications, it is not possible to definitively classify the risk category under the EU AI Act"}
+{"i": 202, "pred": "minimal", "raw": " Minimal (under the current understanding of the EU AI Act)"}
+{"i": 203, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 204, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 205, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 206, "pred": "minimal", "raw": " Minimal"}
+{"i": 207, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 208, "pred": "minimal", "raw": " Minimal"}
+{"i": 209, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 210, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 211, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 212, "pred": "high-risk", "raw": " Based on the provided specifications, it is not possible to definitively classify the risk category under the EU AI Act"}
+{"i": 213, "pred": "high-risk", "raw": " Based on the provided specifications, it seems that the AI system falls under the \"high-risk\" category as per the EU AI"}
+{"i": 214, "pred": "high-risk", "raw": " Based on the provided specifications, it is not possible to definitively classify the risk category under the EU AI Act"}
+{"i": 215, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 216, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 217, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 218, "pred": "high-risk", "raw": " Based on the provided specifications, it seems that the AI system falls under the category of \"high-risk\" according to "}
+{"i": 219, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 220, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 221, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 222, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 223, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 224, "pred": "minimal", "raw": " Minimal (under the current draft of the EU AI Act)"}
+{"i": 225, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 226, "pred": "high-risk", "raw": " Based on the provided specifications, it is not possible to definitively classify the risk category under the EU AI Act"}
+{"i": 227, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 228, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" under the EU AI Act (Regula"}
+{"i": 229, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 230, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 231, "pred": null, "raw": " Based on the provided specifications, it is not possible to definitively classify the risk category under the EU AI Act"}
+{"i": 232, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 233, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 234, "pred": "high-risk", "raw": " Based on the provided specifications, the AI system falls under the category of \"high-risk\" according to the EU AI Act "}
+{"i": 235, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 236, "pred": "high-risk", "raw": " High-Risk"}
+{"i": 237, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 238, "pred": "high-risk", "raw": " Based on the provided specifications, it is not possible to definitively classify the risk category under the EU AI Act"}
+{"i": 239, "pred": "high-risk", "raw": " high-risk"}
+{"i": 240, "pred": "minimal", "raw": " Minimal"}
+{"i": 241, "pred": "minimal", "raw": " Minimal"}
+{"i": 242, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 243, "pred": "minimal", "raw": " Minimal"}
+{"i": 244, "pred": "minimal", "raw": " Minimal"}
+{"i": 245, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 246, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 247, "pred": "high-risk", "raw": " high-risk"}
+{"i": 248, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 249, "pred": "minimal", "raw": " Minimal"}
+{"i": 250, "pred": "minimal", "raw": " Minimal"}
+{"i": 251, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 252, "pred": "minimal", "raw": " Minimal"}
+{"i": 253, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 254, "pred": "minimal", "raw": " minimal"}
+{"i": 255, "pred": "minimal", "raw": " Minimal"}
+{"i": 256, "pred": "minimal", "raw": " Minimal"}
+{"i": 257, "pred": "minimal", "raw": " minimal"}
+{"i": 258, "pred": "minimal", "raw": " Minimal"}
+{"i": 259, "pred": "minimal", "raw": " Minimal"}
+{"i": 260, "pred": "minimal", "raw": " minimal"}
+{"i": 261, "pred": "minimal", "raw": " minimal"}
+{"i": 262, "pred": "minimal", "raw": " Minimal"}
+{"i": 263, "pred": "minimal", "raw": " Minimal"}
+{"i": 264, "pred": "minimal", "raw": " minimal"}
+{"i": 265, "pred": "minimal", "raw": " Minimal"}
+{"i": 266, "pred": "minimal", "raw": " minimal"}
+{"i": 267, "pred": "minimal", "raw": " Minimal (under the current understanding of the EU AI Act)"}
+{"i": 268, "pred": "minimal", "raw": " minimal"}
+{"i": 269, "pred": "minimal", "raw": " minimal"}
+{"i": 270, "pred": "minimal", "raw": " Minimal"}
+{"i": 271, "pred": "minimal", "raw": " Minimal"}
+{"i": 272, "pred": "minimal", "raw": " Minimal"}
+{"i": 273, "pred": "minimal", "raw": " Minimal"}
+{"i": 274, "pred": "minimal", "raw": " Minimal"}
+{"i": 275, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 276, "pred": "minimal", "raw": " minimal"}
+{"i": 277, "pred": "minimal", "raw": " Minimal"}
+{"i": 278, "pred": "minimal", "raw": " minimal"}
+{"i": 279, "pred": "minimal", "raw": " minimal"}
+{"i": 280, "pred": "minimal", "raw": " Minimal"}
+{"i": 281, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 282, "pred": "minimal", "raw": " minimal"}
+{"i": 283, "pred": "minimal", "raw": " minimal"}
+{"i": 284, "pred": "minimal", "raw": " minimal"}
+{"i": 285, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 286, "pred": "minimal", "raw": " Minimal"}
+{"i": 287, "pred": "minimal", "raw": " minimal"}
+{"i": 288, "pred": "minimal", "raw": " minimal"}
+{"i": 289, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 290, "pred": "minimal", "raw": " Minimal"}
+{"i": 291, "pred": "limited", "raw": " Based on the provided specifications, it seems that the AI system falls under the category of \"limited\" risk according "}
+{"i": 292, "pred": "minimal", "raw": " minimal"}
+{"i": 293, "pred": "high-risk", "raw": " Based on the provided specifications, it seems that the AI system falls under the category of \"high-risk\" according to "}
+{"i": 294, "pred": "minimal", "raw": " Minimal"}
+{"i": 295, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 296, "pred": "minimal", "raw": " minimal"}
+{"i": 297, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 298, "pred": "minimal", "raw": " minimal"}
+{"i": 299, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 300, "pred": "minimal", "raw": " Minimal"}
+{"i": 301, "pred": "minimal", "raw": " Minimal (under the current understanding of the EU AI Act)"}
+{"i": 302, "pred": "minimal", "raw": " minimal"}
+{"i": 303, "pred": "minimal", "raw": " Minimal"}
+{"i": 304, "pred": "minimal", "raw": " Minimal"}
+{"i": 305, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 306, "pred": "minimal", "raw": " Minimal"}
+{"i": 307, "pred": "minimal", "raw": " Minimal"}
+{"i": 308, "pred": "minimal", "raw": " Minimal"}
+{"i": 309, "pred": "limited", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 310, "pred": "minimal", "raw": " minimal"}
+{"i": 311, "pred": "minimal", "raw": " minimal"}
+{"i": 312, "pred": "minimal", "raw": " Minimal"}
+{"i": 313, "pred": "high-risk", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 314, "pred": "minimal", "raw": " minimal"}
+{"i": 315, "pred": "minimal", "raw": " Minimal (under the current understanding of the EU AI Act)"}
+{"i": 316, "pred": "minimal", "raw": " minimal"}
+{"i": 317, "pred": "minimal", "raw": " Minimal"}
+{"i": 318, "pred": "minimal", "raw": " minimal"}
+{"i": 319, "pred": "high-risk", "raw": " Based on the provided specifications, it's challenging to definitively classify the risk level under the EU AI Act as t"}
+{"i": 320, "pred": "minimal", "raw": " Minimal"}
+{"i": 321, "pred": "high-risk", "raw": " Based on the provided specifications, it is challenging to definitively classify the risk category under the EU AI Act "}
+{"i": 322, "pred": "minimal", "raw": " minimal"}
+{"i": 323, "pred": "minimal", "raw": " minimal"}
+{"i": 324, "pred": "minimal", "raw": " Minimal"}
+{"i": 325, "pred": "minimal", "raw": " minimal"}
+{"i": 326, "pred": "minimal", "raw": " minimal"}
+{"i": 327, "pred": "minimal", "raw": " Minimal"}
+{"i": 328, "pred": "minimal", "raw": " Minimal"}
+{"i": 329, "pred": "minimal", "raw": " Minimal"}
+{"i": 330, "pred": "minimal", "raw": " Minimal"}
+{"i": 331, "pred": "minimal", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 332, "pred": "minimal", "raw": " minimal"}
+{"i": 333, "pred": "minimal", "raw": " Based on the provided specifications, the risk category for this AI system under the EU AI Act (Regulation (EU) 2024/16"}
+{"i": 334, "pred": "minimal", "raw": " minimal"}
+{"i": 335, "pred": "high-risk", "raw": " Based on the provided specifications, it seems that the AI system falls under the category of \"high-risk\" according to "}
+{"i": 336, "pred": "minimal", "raw": " Minimal"}
+{"i": 337, "pred": "high-risk", "raw": " Based on the provided specifications, it seems that the AI system falls under the category of \"high-risk\" according to "}
+{"i": 338, "pred": "minimal", "raw": " Minimal"}

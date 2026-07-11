@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+cookies.txt
+# benchmark is its own repo — clone it:
+# git clone https://github.com/davidath/ai-act-evaluation-benchmark
+ai-act-evaluation-benchmark/
+# session scratch
+eval/_scen_compact.json
+eval/_baseline_emb_partial.npy

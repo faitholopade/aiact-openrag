@@ -1,0 +1,15 @@
+# build + retrieval
+beautifulsoup4>=4.12
+lxml>=5.0
+numpy>=1.26
+torch>=2.2
+sentence-transformers>=3.0
+
+# loaders (optional)
+qdrant-client>=1.9   # sqlite_qdrant.py
+# zvec               # sqlite_zvec.py — pip install zvec
+
+# evaluation (optional)
+requests>=2.31       # eval/run_benchmark.py (Ollama HTTP API)
+scikit-learn>=1.4    # F1 / kappa metrics
+einops               # required by jina-embeddings-v3 remote code

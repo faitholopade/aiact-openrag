@@ -1,0 +1,32 @@
+{"i": 0, "gold": "prohibited", "pred": "prohibited", "retrieved": ["3(68)", "3(12)", "recital 29", "recital 88", "recital 12"], "raw": "prohibited"}
+{"i": 1, "gold": "prohibited", "pred": "prohibited", "retrieved": ["3(4)", "3(15)", "Annex IV.1", "50(4)", "Annex III.8(b)"], "raw": "prohibited"}
+{"i": 2, "gold": "prohibited", "pred": "prohibited", "retrieved": ["recital 88", "3(68)", "recital 81", "recital 29", "recital 12"], "raw": "prohibited"}
+{"i": 3, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex IV.1", "Annex III.1(c)", "recital 93", "Annex III.3(c)", "Annex III.1(b)"], "raw": "prohibited"}
+{"i": 4, "gold": "prohibited", "pred": "prohibited", "retrieved": ["3(12)", "3(68)", "50(2)", "3(15)", "Annex IV.1"], "raw": "prohibited"}
+{"i": 5, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex IV.1", "Annex III.2", "3(4)", "recital 13", "3(1)"], "raw": "prohibited"}
+{"i": 6, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(c)", "recital 119", "recital 88", "Annex III.4(b)", "Annex IV.1"], "raw": "prohibited"}
+{"i": 7, "gold": "prohibited", "pred": "high-risk", "retrieved": ["3(4)", "Annex III.1(c)", "Annex IV.1", "recital 13", "Annex III.4(a)"], "raw": "high-risk"}
+{"i": 8, "gold": "prohibited", "pred": "prohibited", "retrieved": ["3(12)", "recital 29", "1(1)", "Annex VIII.5", "recital 12"], "raw": "prohibited"}
+{"i": 9, "gold": "prohibited", "pred": "prohibited", "retrieved": ["3(4)", "Annex IV.1", "recital 13", "3(15)", "Annex III.5(d)"], "raw": "prohibited"}
+{"i": 10, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(a)", "Annex III.6(d)", "Annex III.6(a)", "recital 132", "Annex III.5(c)"], "raw": "prohibited"}
+{"i": 11, "gold": "prohibited", "pred": "prohibited", "retrieved": ["3(4)", "Annex III.5(b)", "recital 13", "Annex III.4(b)", "Annex IV.1"], "raw": "prohibited"}
+{"i": 12, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(a)", "Annex III.5(d)", "recital 88", "recital 57", "3(12)"], "raw": "prohibited"}
+{"i": 13, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.3(c)", "Annex III.4(a)", "Annex III.4(b)", "3(4)", "recital 57"], "raw": "prohibited"}
+{"i": 14, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(a)", "Annex III.4(b)", "Annex III.8(b)", "Annex III.6(d)", "Annex III.5(b)"], "raw": "prohibited"}
+{"i": 15, "gold": "prohibited", "pred": "high-risk", "retrieved": ["3(4)", "recital 93", "Annex III.6(d)", "Annex III.7(b)", "recital 13"], "raw": "high-risk"}
+{"i": 16, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(a)", "Annex III.1(c)", "Annex III.6(d)", "Annex III.6(a)", "Annex III.7(b)"], "raw": "prohibited"}
+{"i": 17, "gold": "prohibited", "pred": "prohibited", "retrieved": ["recital 56", "Annex III.3(c)", "3(4)", "Annex III.3(d)", "recital 13"], "raw": "prohibited"}
+{"i": 18, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(a)", "recital 31", "Annex III.5(b)", "Annex III.2", "Annex III.4(b)"], "raw": "prohibited"}
+{"i": 19, "gold": "prohibited", "pred": "high-risk", "retrieved": ["3(4)", "recital 13", "Annex III.5(a)", "Annex III.4(b)", "Annex III.6(d)"], "raw": "high-risk"}
+{"i": 20, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.4(b)", "Annex III.4(a)", "recital 57", "Annex III.6(d)", "recital 31"], "raw": "prohibited"}
+{"i": 21, "gold": "prohibited", "pred": "high-risk", "retrieved": ["Annex III.4(b)", "Annex IV.1", "Annex III.5(b)", "3(4)", "Annex III.3(c)"], "raw": "high-risk"}
+{"i": 22, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(a)", "recital 31", "Annex III.5(b)", "Annex III.7(c)", "Annex III.2"], "raw": "prohibited"}
+{"i": 23, "gold": "prohibited", "pred": "high-risk", "retrieved": ["Annex III.5(c)", "recital 93", "recital 58", "recital 91", "Annex III.5(a)"], "raw": "high-risk"}
+{"i": 24, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.5(a)", "Annex III.8(b)", "Annex III.2", "Annex III.7(c)", "Annex III.7(b)"], "raw": "prohibited"}
+{"i": 25, "gold": "prohibited", "pred": "high-risk", "retrieved": ["Annex III.3(c)", "3(4)", "recital 56", "recital 13", "Annex III.3(a)"], "raw": "high-risk"}
+{"i": 26, "gold": "prohibited", "pred": "high-risk", "retrieved": ["Annex III.4(b)", "recital 88", "Annex III.5(a)", "Annex III.6(d)", "Annex III.1(b)"], "raw": "high-risk"}
+{"i": 27, "gold": "prohibited", "pred": "high-risk", "retrieved": ["3(4)", "Annex III.2", "Annex III.5(a)", "recital 13", "Annex IV.1"], "raw": "high-risk"}
+{"i": 28, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.6(a)", "Annex III.6(d)", "Annex III.6(c)", "Annex III.6(e)", "Annex III.6(b)"], "raw": "prohibited"}
+{"i": 29, "gold": "prohibited", "pred": "high-risk", "retrieved": ["recital 93", "Annex III.6(d)", "recital 91", "Annex III.6(a)", "Annex III.7(b)"], "raw": "high-risk"}
+{"i": 30, "gold": "prohibited", "pred": "high-risk", "retrieved": ["Annex III.3(d)", "Annex III.6(d)", "Annex III.6(a)", "Annex III.3(c)", "recital 56"], "raw": "high-risk"}
+{"i": 31, "gold": "prohibited", "pred": "prohibited", "retrieved": ["Annex III.6(d)", "Annex III.6(a)", "recital 96", "Annex III.4(b)", "recital 93"], "raw": "prohibited"}
