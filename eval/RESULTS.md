@@ -55,7 +55,31 @@ granularity signal.
 
 ## Risk classification via RAG (339 scenarios)
 
-<!-- PENDING: classify runs in progress; filled in by run_benchmark.py --report -->
+`mistral-nemo`, temperature 0, top-5 retrieved units as context, 0 unparsable
+answers on either corpus.
+
+| | baseline | ours |
+|---|---|---|
+| accuracy | **0.70** | 0.68 |
+| macro F1 | **0.70** | 0.68 |
+
+Per-tier F1:
+
+| tier | baseline | ours |
+|---|---|---|
+| prohibited | **0.86** | 0.77 |
+| high-risk | 0.77 | 0.77 |
+| limited | 0.59 | **0.62** |
+| minimal | 0.57 | 0.56 |
+
+The two corpora are within 2 points of each other overall — classification is
+dominated by the generator, not the chunking. Both show the same per-tier
+shape: strong on prohibited/high-risk, weak on limited/minimal. On both
+corpora "minimal" has high precision (0.93–0.95) but ~0.40 recall — the model
+pushes borderline minimal scenarios up into "limited" (recall 0.68–0.74 there,
+at ~0.52 precision). That is exactly the limited/minimal boundary the
+agreement study below shows is not reproducible in the labels themselves, so
+the per-tier gap should not be read as a retrieval-quality signal.
 
 ## Inter-rater agreement on the benchmark labels
 

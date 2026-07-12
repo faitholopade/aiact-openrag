@@ -3,7 +3,8 @@ beautifulsoup4>=4.12
 lxml>=5.0
 numpy>=1.26
 torch>=2.2
-sentence-transformers>=3.0
+sentence-transformers>=3.0,<5
+transformers<5       # jina-embeddings-v3 remote code breaks on transformers 5.x
 
 # loaders (optional)
 qdrant-client>=1.9   # sqlite_qdrant.py
