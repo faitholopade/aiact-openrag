@@ -550,12 +550,47 @@ def verify(soup, cov, art_chunks, seen_articles, rec_chunks, anx_chunks):
         errs.append(f"Annex III lettered points: raw={raw_letters} parsed={parsed_letters}")
 
     # 4. full-document coverage of normative text
-    for scope_id in ([f"rct_{i}" for i in range(1, N_RECITALS + 1)] +
-                     ["enc_1"] + [f"anx_{r}" for r in ANNEXES]):
+    scope_ids = ([f"rct_{i}" for i in range(1, N_RECITALS + 1)] +
+                 ["enc_1"] + [f"anx_{r}" for r in ANNEXES])
+    for scope_id in scope_ids:
         el = soup.find("div", id=scope_id)
         left = cov.unconsumed_in(el)
         if left:
             errs.append(f"{scope_id}: {len(left)} unconsumed text nodes, first: {left[0][:120]!r}")
+
+    # 5. zero dropped chars: every text node in scope must survive, post-norm,
+    #    into an emitted field (chunk_text / heading / article_num / chapter /
+    #    section). Assertion 4 proves each node was *consumed*; this proves
+    #    consumption actually landed in the output. Explicit exclusions, each
+    #    a documented relocation rather than a drop: "note-ref" (footnote
+    #    markers, removed by rule at parse start) and bare enumeration marker
+    #    cells (re-emitted as inline "(n)" prefixes or unit ids).
+    from bs4 import NavigableString
+    hay = "\n".join(
+        [c["chunk_text"] for c in all_chunks] +
+        [c["heading"] or "" for c in all_chunks] +
+        [c["article_num"] for c in all_chunks] +
+        sorted({c["chapter"] for c in all_chunks if c.get("chapter")}) +
+        sorted({c["section"] for c in all_chunks if c.get("section")}))
+    dropped = []
+    for scope_id in scope_ids:
+        el = soup.find("div", id=scope_id)
+        for node in el.descendants:
+            if not isinstance(node, NavigableString):
+                continue
+            t = norm(str(node))
+            if not t or cell_marker(t):
+                continue
+            if cov.consumed.get(id(node)) == "note-ref":
+                continue
+            m = re.fullmatch(r"ANNEX ([IVXL]+)", t)
+            if m and f"Annex {m.group(1)}" in hay:
+                continue  # annex label survives as title-case unit id/chapter
+            if t not in hay:
+                dropped.append(f"{scope_id}: {t[:120]!r}")
+    if dropped:
+        errs.append(f"{len(dropped)} text nodes missing from emitted text, "
+                    f"first: {dropped[0]}")
 
     if errs:
         for e in errs:
@@ -646,10 +681,17 @@ def stage_report():
         print(f"  Annex {r}: {per[r]} chunks")
 
     print("\n--- ANNEX III headings (please review) ---")
+    lines = ["# Annex III units — every parsed unit, leading text (200 chars);",
+             "# eyeball against the consolidated text: 8 areas + lettered points.", ""]
     for c in chunks:
         if c["content_type"] == "annex" and c["article_num"].startswith("Annex III"):
             t = c["chunk_text"]
-            print(f"  {c['article_num']:<22} {t[:100]}")
+            lines.append(f"{c['article_num']:<22} {t[:200]}{'…' if len(t) > 200 else ''}")
+    out = "\n".join(lines)
+    print(out)
+    dst = Path(__file__).parent / "docs" / "annex_iii_headings.txt"
+    dst.write_text(out + "\n", encoding="utf-8")
+    print(f"\n[report] wrote {dst}")
 
 
 # ---------------------------------------------------------------- derive

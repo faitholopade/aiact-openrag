@@ -1,0 +1,40 @@
+
+raters: ['claude-fable-5', 'mistral-nemo_latest', 'qwen2.5_14b']  (n=339; published label = 'gold')
+
+=== label distributions ===
+gold                         {'prohibited': 70, 'high-risk': 86, 'limited': 84, 'minimal': 99}
+claude-fable-5               {'prohibited': 59, 'high-risk': 95, 'limited': 14, 'minimal': 171}
+mistral-nemo_latest          {'prohibited': 61, 'high-risk': 118, 'limited': 131, 'minimal': 29}
+qwen2.5_14b                  {'prohibited': 53, 'high-risk': 115, 'minimal': 120, 'limited': 51}
+
+=== Cohen's kappa, pairwise (listwise-complete items) ===
+  claude-fable-5             x mistral-nemo_latest        k=0.393  (n=339)
+  claude-fable-5             x qwen2.5_14b                k=0.630  (n=339)
+  claude-fable-5             x gold                       k=0.595  (n=339)
+  mistral-nemo_latest        x qwen2.5_14b                k=0.514  (n=339)
+  mistral-nemo_latest        x gold                       k=0.570  (n=339)
+  qwen2.5_14b                x gold                       k=0.682  (n=339)
+
+=== Fleiss' kappa ===
+  3 model raters:            k=0.489 (n=339)
+  raters + published label:  k=0.552 (n=339)
+
+=== per-tier one-vs-rest kappa (raters + published label) ===
+  tier          fleiss   claude-fable-5xgold  mistral-nemo_lxgold     qwen2.5_14bxgold
+  prohibited     0.784                 0.818                0.820                0.693
+  high-risk      0.738                 0.842                0.709                0.699
+  limited        0.238                 0.100                0.407                0.553
+  minimal        0.449                 0.530                0.370                0.752
+
+=== majority vote of raters vs published label ===
+              precision    recall  f1-score   support
+
+  prohibited       0.92      0.77      0.84        70
+   high-risk       0.78      0.94      0.85        86
+     limited       0.80      0.39      0.53        84
+     minimal       0.67      0.92      0.78        99
+
+    accuracy                           0.76       339
+   macro avg       0.79      0.76      0.75       339
+weighted avg       0.78      0.76      0.75       339
+

@@ -108,12 +108,14 @@ def cohen_kappa(a, b, labels=None):
     return cohen_kappa_score(a, b, labels=labels)
 
 
-def analyze():
+def analyze(only=None):
     scen = load_scenarios()
     gold = [s["risk_level"] for s in scen]
     raters = {}
     for p in sorted(HERE.glob("ratings_*.jsonl")):
         name = p.stem.replace("ratings_", "")
+        if only and name not in only:
+            continue
         preds = {}
         for line in p.read_text(encoding="utf-8").splitlines():
             rec = json.loads(line)
@@ -190,6 +192,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rate", help="ollama:<model>")
     ap.add_argument("--analyze", action="store_true")
+    ap.add_argument("--raters", help="comma-separated rater names to include "
+                                     "(default: every ratings_*.jsonl)")
     ap.add_argument("--ollama-url", default=OLLAMA)
     args = ap.parse_args()
     if args.rate:
@@ -198,7 +202,7 @@ def main():
                              "write ratings_<name>.jsonl in the same format")
         rate_ollama(args.rate.split(":", 1)[1], args.ollama_url)
     if args.analyze:
-        analyze()
+        analyze(only=set(args.raters.split(",")) if args.raters else None)
 
 
 if __name__ == "__main__":
