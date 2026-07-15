@@ -1,8 +1,7 @@
 ---
-# license: ___          # TODO(Faith): choose the licence — dataset cannot be
-#                         published without one. Note the source-text terms
-#                         (Decision 2011/833/EU, attribution required) and the
-#                         benchmark terms (CC-BY-4.0) when picking.
+license: other
+license_name: mixed-eu-reuse-cc-by-4.0-apache-2.0
+license_link: LICENSES.md
 pretty_name: "EU AI Act — structural RAG corpus (aiact_openrag.db)"
 language:
   - en
@@ -25,6 +24,13 @@ A single-file, pre-embedded SQLite corpus of the **EU AI Act** — Regulation
 paragraph, per recital, per annex point, per Article 3 definition. Chapter,
 section, and article metadata live in columns, not smeared into the text.
 **The artifact is the corpus, not a pipeline.**
+
+> **Licensing is mixed — no single licence applies indiscriminately to every
+> file.** The EU legal text is reused under Commission Decision 2011/833/EU
+> and is **not relicensed** by this dataset; the original corpus structure,
+> metadata, embeddings and documentation are CC BY 4.0; adapted benchmark
+> data is CC BY 4.0; code is Apache-2.0. See [LICENSES.md](LICENSES.md) for
+> the path-level division.
 
 > **This is not legal advice.** This corpus is a retrieval artifact for
 > research and engineering. The chunking, tier labels, and metadata are
@@ -67,10 +73,11 @@ extraction.
 | `heading` | TEXT | e.g. `Article 6 — Classification rules for high-risk AI systems` |
 | `heading_level` | INTEGER | 1 recital, 3 article/annex intro, 4 paragraph/point, 5 sub-point |
 | `chunk_text` | TEXT | the provision text, nothing else |
-| `risk_tier` | TEXT | `prohibited` \| `high` \| `limited` \| `minimal` \| NULL — **operator-derived**, see disclaimer |
-| `obligation_on` | TEXT | `provider` \| `deployer` \| `importer` \| `distributor` \| NULL |
+| `risk_tier` | TEXT | **direct textual classification only**: `prohibited` (Art 5(1)) \| `high` (Arts 6(1)/6(2) + Annex III, rebuttable per Art 6(3)) \| NULL. `limited`/`minimal` are reserved, never assigned — **operator-derived**, see disclaimer |
+| `regime_bucket` | TEXT | regime association: `prohibited-practices` \| `high-risk` \| `transparency` \| `gpai` \| `voluntary-codes` \| NULL |
+| `obligation_on` | TEXT | chunk-level operative subject: `provider` \| `deployer` \| `importer` \| `distributor` \| NULL |
 | `eli_url` | TEXT | deep link to the exact provision |
-| `date_in_force` | TEXT | date the provision applies, per Art 113 staging |
+| `date_in_force` | TEXT | EARLIEST date the provision applies, per Art 113 staging (Annex I: NULL) |
 | `embedding` | BLOB | 1024 × float32, raw bytes, L2-normalized (BGE-M3) |
 | `continued` | INTEGER | 0 normally; 1,2,… for parts of a paragraph split at ~1000 tokens |
 
@@ -111,8 +118,13 @@ Filter by metadata instead of (or as well as) similarity — that is the point
 of structural chunking:
 
 ```sql
+-- what the text itself classifies (direct, defensible per provision)
 SELECT article_num, chunk_text FROM EmbeddingContent
-WHERE risk_tier = 'prohibited' AND content_type = 'article';
+WHERE risk_tier = 'prohibited';
+
+-- everything belonging to a regime (the broader, structural grouping)
+SELECT article_num, heading FROM EmbeddingContent
+WHERE regime_bucket = 'high-risk' AND content_type = 'article';
 ```
 
 ## Known limitations
@@ -128,15 +140,23 @@ Plain language, so nobody trips on these later:
   redistributed. Commission guidance without an explicit reuse notice is
   also excluded. A RAG system built on this corpus alone cannot answer
   "which standard do I follow?"
-- **`minimal` risk is sparse by design.** Only 4 chunks carry it. Minimal
-  risk is defined by the *absence* of applicable provisions — Article 95
-  (codes of conduct) is nearly the only text addressed to it. An empty
-  result for `risk_tier = 'minimal'` is correct behaviour, not missing data.
-- **`risk_tier` and `obligation_on` are derived by rules, not by a court.**
-  Every rule and the provision it rests on is written out in
-  [`docs/derivation.md`](docs/derivation.md). Where the text is ambiguous the
-  value is NULL. 580 of 933 chunks have a NULL `risk_tier` — that is the
-  design, not an omission. Read the rules before trusting the labels.
+- **`risk_tier` values `limited` and `minimal` never occur — on purpose.**
+  The Regulation's operative text never classifies a system into those
+  tiers; they exist only in the Commission's four-tier presentation. An
+  empty result for `risk_tier = 'minimal'` is correct behaviour, not
+  missing data. The conventional associations are preserved in
+  `regime_bucket` (`transparency` ≈ "limited risk", Art 50;
+  `voluntary-codes` ≈ "minimal risk", Art 95).
+- **`risk_tier` is deliberately sparse.** Only 37 of 933 chunks carry it
+  (2 prohibited, 35 high) because almost none of the Act's text directly
+  classifies anything — most of it is regime machinery. Use `regime_bucket`
+  (404 non-NULL) for "provisions of the high-risk/prohibited/GPAI regimes".
+- **All derived columns are rule-derived, not court-decided.** Every rule
+  and the provision it rests on is written out in
+  [`docs/derivation.md`](docs/derivation.md), and the audit that produced
+  the current design in [`docs/label-audit.md`](docs/label-audit.md). Where
+  the text is ambiguous the value is NULL. Read the rules before trusting
+  the labels.
 
 ## Attribution
 
