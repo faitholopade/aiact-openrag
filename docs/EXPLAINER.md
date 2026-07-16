@@ -71,27 +71,31 @@ human review of the 8 high-risk areas and their lettered points.
 | `heading` | e.g. `Article 6 — Classification rules for high-risk AI systems` |
 | `heading_level` | 1 recital, 3 article/annex intro, 4 paragraph/point, 5 sub-point |
 | `chunk_text` | provision text, nothing else |
-| `risk_tier` | `prohibited`(10) \| `high`(332) \| `limited`(7) \| `minimal`(4) \| NULL(580) |
-| `obligation_on` | `provider` \| `deployer` \| `importer` \| `distributor` \| NULL |
+| `risk_tier` | **direct textual classification only** (schema v2, 2026-07-14 audit): `prohibited`(2 — Art 5(1)) \| `high`(35 — Arts 6(1)/6(2) + Annex III, rebuttable per Art 6(3)) \| NULL(896). `limited`/`minimal` are reserved enum values, never assigned — the Act's operative text never classifies into those tiers |
+| `regime_bucket` | structural regime association: `prohibited-practices`(10) \| `high-risk`(332) \| `transparency`(7, Art 50) \| `gpai`(51) \| `voluntary-codes`(4, Art 95) \| NULL(529). The pre-v2 `risk_tier` population maps exactly onto these buckets |
+| `obligation_on` | chunk-level operative subject: `provider`(56) \| `deployer`(17) \| `importer`(7) \| `distributor`(6) \| NULL(847). No article-title rule — each chunk judged on its own sentences |
 | `eli_url` | deep link to the provision on EUR-Lex |
-| `date_in_force` | per Art 113 staging: 2025-02-02, 2025-08-02, 2026-08-02, or 2027-08-02 |
+| `date_in_force` | EARLIEST application date per Art 113: 2025-02-02, 2025-08-02, 2026-08-02, or 2027-08-02; Annex I is NULL (its Art 6(1)-route timing is interpretive) |
 | `embedding` | BLOB, 1024 × float32 raw bytes, L2-normalized, **BAAI/bge-m3** |
 | `continued` | split-part index |
 
 Decode: `np.frombuffer(row["embedding"], dtype=np.float32)`.
-A `meta` table records source URL, both CELEX ids, embedding model, licence
-notice.
+The `meta` table records source URL, both CELEX ids, embedding model, licence
+notice, `schema_version=2`, and semantics notes for all four derived columns.
 
-`risk_tier`/`obligation_on`/`date_in_force` are **operator-derived by rules,
-not legal determinations**. Governing principle: derive only where the text
-is unambiguous; NULL rather than guess (580/933 NULL risk_tier is the design).
-Every rule cites its provision in `docs/derivation.md` (e.g. Art 5 chunks →
-prohibited because Article 5 is titled "Prohibited AI practices"; Arts 6–49 →
-high because Chapter III is titled "HIGH-RISK AI SYSTEMS"; Art 50 → limited
-is the only assignment resting on the Commission taxonomy rather than a
-heading; Art 95 → minimal, the residual category — hence sparse). GPAI
-provisions (Ch V, Annexes XI–XIII) are deliberately untagged: the GPAI regime
-is orthogonal to the four-tier pyramid. Recitals and definitions are NULL.
+All four derived columns are **operator-derived by rules, not legal
+determinations**. Governing principle: derive only where the text is
+unambiguous; NULL rather than guess. The publication audit
+(`docs/label-audit.md`, 2026-07-14) narrowed `risk_tier` to direct
+classification (5(1) "shall be prohibited"; 6(1)/6(2) "shall be considered
+to be high-risk"; the Annex III list those incorporate) and moved the old
+structural/conventional assignments (Arts 7–49, Annexes I/II/IV–IX, Art 50
+"limited", Art 95 "minimal") into `regime_bucket`. `obligation_on` lost the
+old article-title precedence (it mislabelled authority-bound paragraphs like
+21(3)/27(5)/53(5)–(7)/55(3)) and is now detected per chunk from
+subject-position + modal, with two documented overrides (27(4)→deployer,
+57(7)→NULL). Every rule cites its provision in `docs/derivation.md`;
+regression tests in `tests/test_labels.py` (202 assertions).
 
 Deliberately excluded content: CEN/CENELEC harmonised standards (copyright),
 Commission guidance without explicit reuse notice.
@@ -158,14 +162,22 @@ claude 0.595, mistral-nemo 0.570. Per-tier one-vs-rest Fleiss κ vs RAG F1:
 | limited | **0.238** | 0.59 / 0.62 |
 | minimal | 0.449 | 0.57 / 0.56 |
 
-**Finding: agreement is low exactly where RAG scores are low, identical tier
-ordering. The hypothesis is supported** — the floor is label noise at the
-limited/minimal boundary (essentially: does an Article 50 transparency duty
-make a system "limited" rather than "minimal"), not system failure. Honest
-caveat, stated in RESULTS.md: the raters are also LLMs, so shared model
-difficulty on that boundary cannot be fully separated from label noise. An
-earlier panel (claude, mistral-nemo, mistral-7B) reached the same conclusion
-with weaker raters (`eval/agreement_report.txt`).
+**Finding (as corrected in the 2026-07-14 audit):** agreement was
+substantially lower for limited and minimal than for prohibited and
+high-risk. This is consistent with ambiguity or noise at the
+limited/minimal boundary and means those per-tier F1 scores should not be
+interpreted as pure retrieval-quality measures. The experiment does NOT
+establish that label noise, rather than shared model difficulty, is the
+sole cause — the raters are also LLMs. The hypothesis stands only as an
+exploratory finding with substantial caveats. Label provenance, precisely:
+the benchmark's scenario/label pairs come from gpt-oss-120b generating
+scenarios under human-authored tier-specific prompts (label = which prompt
+produced it), not from independent human validation. Every panel number is
+independently reproduced and asserted by `eval/reproduce_kappa.py`; rating
+file provenance is disclosed in RESULTS.md (claude & mistral-nemo ratings
+reused unchanged from the 2026-07-11 run, qwen generated 2026-07-14;
+llama3.1 excluded for non-random missingness — 49/70 prohibited refusals —
+not for its result).
 
 ## 5. Repo map
 
@@ -196,33 +208,24 @@ with weaker raters (`eval/agreement_report.txt`).
   llama3.1:latest, nomic-embed-text.
 - No API keys in the environment; no HF cache issues after the pins.
 
-## 7. Git state (as of 2026-07-14)
+## 7. Git state (as of 2026-07-16)
 
-- `main`: `01b7e34` "eval: risk-classification RAG results, both corpora"
-  (classification results + transformers pin, committed with Faith's message).
-- `hf-card` branch: `8801044` — drafted Hugging Face dataset card as README
-  (schema, decode snippet, getting-started, EUR-Lex attribution under
-  Commission Decision 2011/833/EU, not-legal-advice + operator-derived
-  disclaimers, plain-language Known Limitations, Davvetas citation).
-  **Licence field intentionally blank with a TODO — Faith decides.**
-- Uncommitted on `main` (deliberately — only the step-1 commit was
-  authorized): build.py assertion 5 + Annex III dump, agreement.py --raters
-  flag, RESULTS.md Label agreement section, regenerated data/chunks.json,
-  new eval reports/ratings, docs/annex_iii_headings.txt.
-- Git identity on this machine is auto-derived (`faitholopade@mac.home`) —
-  not yet configured properly.
+- `main`: `d574a98` (label-agreement panel + parse assertion), on top of
+  `01b7e34` (classification results) and `5438ef7` (original checkpoint).
+- `audit/publication-signoff` branch (from `d574a98`): the publication
+  audit — risk_tier/regime_bucket redesign, chunk-level obligation_on,
+  Annex III fixture, mixed licensing (LICENSES.md/NOTICE), corrected
+  agreement reporting, docs sync. This is where current work lives.
+- `hf-card` branch: `8801044` — the drafted dataset card (superseded by the
+  audit's card update; licence now `other` / mixed, see LICENSES.md).
+- Repo-local git identity configured (Faith Olopade / olopadef@tcd.ie).
 
 ## 8. Hard constraints / pending human sign-off
 
 **Nothing is published. Do not upload to Hugging Face, do not run
-huggingface-cli, until Faith has:**
-
-1. Read `docs/derivation.md` rule-by-rule against the cited provisions.
-2. Eyeballed `docs/annex_iii_headings.txt` against the consolidated text.
-3. Chosen the licence (mind EUR-Lex attribution terms and benchmark
-   CC-BY-4.0).
-4. Confirmed the RESULTS.md kappa interpretation is honest (llama exclusion,
-   reuse of two pre-existing rating files, "supported, with caveat" framing).
+huggingface-cli, do not create or tag a release.** The publication audit
+(docs/label-audit.md) implemented Faith's sign-off directives; her review of
+the audit outcome is still the gate before any upload.
 
 Other standing rules from the corpus design: the artifact is the corpus, not
 a pipeline; NULL rather than guess on derived labels; parse must fail loudly,

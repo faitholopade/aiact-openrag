@@ -19,7 +19,7 @@ BATCH = 1000
 DIM = 1024
 
 PAYLOAD_COLS = ["celex_id", "content_type", "chapter", "section", "article_num",
-                "heading", "heading_level", "chunk_text", "risk_tier",
+                "heading", "heading_level", "chunk_text", "risk_tier", "regime_bucket",
                 "obligation_on", "eli_url", "date_in_force"]
 
 

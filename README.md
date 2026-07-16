@@ -15,11 +15,14 @@ section, and article metadata carried in columns, not smeared into the text.
 - 933 chunks: 180 recitals, 522 article-paragraph chunks, 68 definitions,
   163 annex points
 - BGE-M3 dense embeddings (1024-dim float32) for every chunk
-- `risk_tier` and `obligation_on` labels derived **only** where the text is
-  unambiguous (see [docs/derivation.md](docs/derivation.md) — every rule
-  cites its provision; NULL rather than guess)
+- `risk_tier` (direct textual classification only), `regime_bucket`
+  (structural regime association), and `obligation_on` (chunk-level
+  operative subject) derived **only** where the text is unambiguous — see
+  [docs/derivation.md](docs/derivation.md) (every rule cites its provision;
+  NULL rather than guess) and the publication audit in
+  [docs/label-audit.md](docs/label-audit.md)
 - ELI deep links to the exact provision on EUR-Lex
-- staged application dates per Article 113
+- staged application dates per Article 113 (earliest-application semantics)
 
 Source: EUR-Lex consolidated version **02024R1689-20240712** (English). The
 English consolidated text is character-identical to the OJ text
@@ -47,10 +50,11 @@ an independent extraction.
 | `heading` | TEXT | e.g. `Article 6 — Classification rules for high-risk AI systems` |
 | `heading_level` | INTEGER | 1 recital, 3 article/annex intro, 4 paragraph/point, 5 sub-point |
 | `chunk_text` | TEXT | the provision text, nothing else |
-| `risk_tier` | TEXT | `prohibited` \| `high` \| `limited` \| `minimal` \| NULL |
-| `obligation_on` | TEXT | `provider` \| `deployer` \| `importer` \| `distributor` \| NULL |
+| `risk_tier` | TEXT | direct textual classification only: `prohibited` (Art 5(1)) \| `high` (Arts 6(1)/6(2), Annex III — rebuttable per Art 6(3)) \| NULL. `limited`/`minimal` are reserved, never assigned |
+| `regime_bucket` | TEXT | regime association: `prohibited-practices` \| `high-risk` \| `transparency` \| `gpai` \| `voluntary-codes` \| NULL (the pre-v2 `risk_tier` population maps onto these) |
+| `obligation_on` | TEXT | chunk-level operative subject: `provider` \| `deployer` \| `importer` \| `distributor` \| NULL |
 | `eli_url` | TEXT | deep link to the exact provision |
-| `date_in_force` | TEXT | date the provision applies, per Art 113 staging |
+| `date_in_force` | TEXT | EARLIEST date the provision applies, per Art 113 staging (Annex I: NULL) |
 | `embedding` | BLOB | 1024 × float32, raw bytes, L2-normalized (BGE-M3) |
 | `continued` | INTEGER | 0 normally; 1,2,… for parts of a paragraph split at ~1000 tokens |
 
@@ -74,7 +78,11 @@ pip install -r requirements.txt
 
 # query the corpus
 python retrieval.py "is emotion recognition at work prohibited?" -k 5
-python retrieval.py --tier high "credit scoring"
+python retrieval.py --tier high "classification rules"     # direct classification
+python retrieval.py --bucket high-risk "credit scoring"    # regime association
+
+# run the label regression tests
+python tests/test_labels.py
 
 # load into a vector DB (streams in batches of 1000, skips NULL embeddings)
 python sqlite_qdrant.py --url http://localhost:6333
@@ -104,6 +112,11 @@ python eval/run_benchmark.py --report
 ```
 
 ## Attribution & license
+
+**No single licence applies to every file** — see [LICENSES.md](LICENSES.md)
+for the path-level division (EU legal text under Decision 2011/833/EU reuse,
+not relicensed; original corpus structure/metadata/embeddings/docs CC BY
+4.0; benchmark data CC BY 4.0; code Apache-2.0) and [NOTICE](NOTICE).
 
 - **Source text**: © European Union, 1998–2026, via
   [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj). Reuse permitted

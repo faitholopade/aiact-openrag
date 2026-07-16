@@ -1,0 +1,15 @@
+EU AI Act structural RAG corpus (aiact_openrag.db)
+
+This product includes the text of Regulation (EU) 2024/1689 ("EU AI Act"),
+© European Union, 1998–2026, obtained via EUR-Lex
+(https://eur-lex.europa.eu/eli/reg/2024/1689/oj), reused under Commission
+Decision 2011/833/EU on the reuse of Commission documents. The EU legal text
+is NOT relicensed by this repository. Only the versions of EU law published
+in the Official Journal of the European Union are authentic.
+
+This product includes evaluation data adapted from the AI Act Evaluation
+Benchmark (Davvetas et al., arXiv 2603.09435), CC BY 4.0.
+
+Original corpus structure, metadata, embeddings, and documentation:
+CC BY 4.0. Repository software: Apache License 2.0. See LICENSES.md for the
+path-level division. No single licence applies to every file.
