@@ -49,6 +49,9 @@ N_ARTICLES = 113
 N_RECITALS = 180
 ANNEXES = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 ANNEX_III_TOP_POINTS = 8  # eight areas of high-risk use, Annex III
+ANNEX_III_FIXTURE = {  # lettered points per area, consolidated text 02024R1689-20240712
+    1: "abc", 2: "", 3: "abcd", 4: "ab", 5: "abcd", 6: "abcde", 7: "abcd", 8: "ab",
+}
 
 MAX_CHARS = 4000  # ~1000 tokens; beyond this, split on subparagraph boundaries
 
@@ -592,6 +595,19 @@ def verify(soup, cov, art_chunks, seen_articles, rec_chunks, anx_chunks):
         errs.append(f"{len(dropped)} text nodes missing from emitted text, "
                     f"first: {dropped[0]}")
 
+    # 6. Annex III fixture: unit ids must match the consolidated text's
+    #    structure exactly (8 areas; lettered points per area). Catches
+    #    parser drift that a bare count (assertion 3) would miss.
+    expected = {"Annex III"}
+    for n, letters in ANNEX_III_FIXTURE.items():
+        expected.add(f"Annex III.{n}")
+        expected.update(f"Annex III.{n}({l})" for l in letters)
+    got = {c["article_num"] for c in anx_chunks
+           if c["article_num"].startswith("Annex III")}
+    if got != expected:
+        errs.append(f"Annex III units drifted: missing={sorted(expected - got)} "
+                    f"unexpected={sorted(got - expected)}")
+
     if errs:
         for e in errs:
             print("ASSERTION FAILED:", e, file=sys.stderr)
@@ -697,9 +713,12 @@ def stage_report():
 # ---------------------------------------------------------------- derive
 
 # risk_tier: derived ONLY where the text is unambiguous; NULL rather than guess.
-# Every rule below is documented with its provision in docs/derivation.md.
+# Every rule below is documented with its provision in docs/derivation.md and
+# the audit rationale in docs/label-audit.md.
 CH3_ARTICLES = set(range(6, 50))          # Chapter III "HIGH-RISK AI SYSTEMS"
 HIGH_ANNEXES = {"I", "III", "IV", "V", "VI", "VII", "VIII", "IX"}
+GPAI_ARTICLES = set(range(51, 57))        # Chapter V "GENERAL-PURPOSE AI MODELS"
+GPAI_ANNEXES = {"XI", "XII", "XIII"}
 
 # Application dates, Article 113(1)-(3)
 DATE_DEFAULT = "2026-08-02"               # Art 113, second sentence
@@ -714,12 +733,92 @@ ANNEX_DATES = {  # an annex applies when its governing article applies
     "XI": DATE_2025, "XII": DATE_2025, "XIII": DATE_2025,  # govern Ch V (Arts 51-56)
 }
 
-ROLE_TITLES = {  # article-title rule for obligation_on
-    16: "provider", 21: "provider", 23: "importer", 24: "distributor",
-    26: "deployer", 27: "deployer", 53: "provider", 55: "provider",
+# obligation_on: chunk-level operative-subject detection (docs/label-audit.md
+# Part 3). A sentence assigns a role iff exactly one distinct role noun occurs
+# before the sentence's first operative modal (shall/may) AND at least one
+# occurrence is in subject position (sentence start or after a comma, with an
+# optional determiner) — so leading temporal/conditional clauses are stepped
+# over, while object mentions ("shall inform the provider") never match
+# because they follow the modal, and multi-role subjects ("Providers and
+# deployers shall") yield no label.
+OBL_MODAL = re.compile(r"\b(?:shall|may)\b")
+OBL_ROLE = re.compile(r"\b(provider|deployer|importer|distributor)s?\b", re.I)
+# A candidate subject head: sentence start or after a comma, skipping a
+# coordinating and/or, a determiner, and at most one adjective ("That initial
+# provider shall…"). Heads are how we locate the operative subject.
+OBL_SUBJ_HEAD = re.compile(
+    r"(?:^|,\s+)(?:(?:and|or)\s+)?(?:(?:the|a|any|such|that|those)\s+)?"
+    r"(\w+)(?:\s+(\w+))?", re.I)
+OBL_SENT_SPLIT = re.compile(r"(?<=[.;:])\s+(?=[A-Z(‘'\"])")
+OBL_ROLE_WORD = re.compile(r"(?:provider|deployer|importer|distributor)s?", re.I)
+OBL_OVERRIDES = {
+    # 27(4)'s grammatical subject is "the fundamental rights impact
+    # assessment", but the provision exclusively modulates how the deployer's
+    # Art 27(1) obligation is discharged; the deployer is the only candidate
+    # legal subject.
+    "27(4)": "deployer",
+    # 57(7) is competent-authority-bound (guidance, written proof, exit
+    # report); the single trailing "Providers may use…" permission does not
+    # make the provider the chunk's obligated subject.
+    "57(7)": None,
 }
-ROLE_LEADIN = re.compile(
-    r"^(?:\d{1,2}\.\s*)?(Providers?|Deployers?|Importers?|Distributors?)\b")
+
+
+# "For providers…, the aspects may…" — a prepositional scoping phrase is not
+# a subject; its role token must not satisfy the sentence-initial rule.
+OBL_PREP = re.compile(
+    r"(?:for|where|upon|in|on|by|of|to|under|after|before|following|prior|"
+    r"without|pursuant|notwithstanding|regarding|when|if|during)", re.I)
+# passive beneficiary ("providers shall be directed…"): the role is acted
+# upon, not obligated. Predicative adjectives (liable, responsible, subject)
+# don't end in -ed/-en and still pass.
+OBL_PASSIVE = re.compile(r"^\s*(?:not\s+)?be\s+\w+(?:ed|en)\b", re.I)
+
+
+def _head_is_role(m):
+    first, second = m.group(1), m.group(2)
+    if OBL_ROLE_WORD.fullmatch(first):
+        return True
+    return bool(second and OBL_ROLE_WORD.fullmatch(second)
+                and not OBL_PREP.fullmatch(first))
+
+
+def obligated_role(text):
+    """Enum role that is the operative subject of a sentence's first
+    shall/may. Accept iff exactly one distinct role noun occurs before the
+    modal AND the role is either the sentence-initial subject head (commas
+    inside its descriptor — "…that are public authorities, or Union
+    institutions, bodies, offices or agencies shall…" — don't disqualify it)
+    or the LAST comma-anchored head before the modal (leading clauses:
+    "Prior to …, providers … shall"). This rejects sentences where a later
+    head supersedes the role as subject: "Where … the provider …, the
+    Commission may…" / "…, it may require…"."""
+    body = re.sub(r"^\d{1,3}\.\s*", "", text)
+    roles = set()
+    for sent in OBL_SENT_SPLIT.split(body):
+        m = OBL_MODAL.search(sent)
+        if not m:
+            continue
+        pre = sent[:m.start()]
+        found = {w.group(1).lower() for w in OBL_ROLE.finditer(pre)}
+        if len(found) != 1:
+            continue                        # no role, or multi-role subject
+        if OBL_PASSIVE.match(sent[m.end():]):
+            continue                        # role is acted upon, not obligated
+        heads = list(OBL_SUBJ_HEAD.finditer(pre))
+        if not heads:
+            continue
+        first_is = heads[0].start() == 0 and _head_is_role(heads[0])
+        last_is = _head_is_role(heads[-1])
+        # plural anaphor: "Where providers do not comply …, they shall …".
+        # Only when the role itself heads a clause (so "…used directly by
+        # deployers…, they shall…" — antecedent: the authorities — is out).
+        they_is = (heads[-1].group(1).lower() == "they"
+                   and any(t and OBL_ROLE_WORD.fullmatch(t) and t.endswith("s")
+                           for h in heads for t in h.groups()))
+        if first_is or last_is or they_is:
+            roles |= found
+    return roles.pop() if len(roles) == 1 else None
 
 
 def art_no_of(chunk):
@@ -733,37 +832,56 @@ def derive(chunks):
         art = art_no_of(c) if ct in ("article", "definition") else None
         anx = num.split(".")[0].replace("Annex ", "").split("(")[0] if ct == "annex" else None
 
-        # ---- risk_tier
+        # ---- risk_tier: direct textual classification ONLY (label-audit Part 2)
         tier = None
-        if ct in ("article", "definition"):
+        if ct == "article":
+            if num.startswith("5(1)"):
+                tier = "prohibited"        # 5(1): "shall be prohibited"
+            elif num in ("6(1)", "6(2)"):
+                tier = "high"              # "shall be considered to be high-risk"
+        elif ct == "annex" and anx == "III":
+            tier = "high"                  # the list Art 6(2) incorporates;
+                                           # rebuttable via Art 6(3)
+        c["risk_tier"] = tier
+        # `limited` / `minimal` are reserved, never assigned: the operative
+        # text never classifies a system into those tiers (Commission
+        # taxonomy only). Art 6(3) is NULL: it states when a system is NOT
+        # high-risk.
+
+        # ---- regime_bucket: structural/conventional regime association
+        bucket = None
+        if ct == "article" and art is not None:
             if art == 5:
-                tier = "prohibited"        # Art 5 title: "Prohibited AI practices"
+                bucket = "prohibited-practices"
             elif art in CH3_ARTICLES:
-                tier = "high"              # Chapter III title: "HIGH-RISK AI SYSTEMS"
+                bucket = "high-risk"
             elif art == 50:
-                tier = "limited"           # Art 50 transparency obligations
+                bucket = "transparency"    # conventionally "limited risk"
+            elif art in GPAI_ARTICLES:
+                bucket = "gpai"
             elif art == 95:
-                tier = "minimal"           # Art 95: codes of conduct for non-high-risk
+                bucket = "voluntary-codes"  # conventionally "minimal risk"
         elif ct == "annex":
             if anx == "II":
-                tier = "prohibited"        # sole use: Art 5(1)(h)(iii)
+                bucket = "prohibited-practices"
             elif anx in HIGH_ANNEXES:
-                tier = "high"              # governing articles all in Chapter III
-        if ct == "definition":
-            tier = None                    # definitions are tier-neutral
-        c["risk_tier"] = tier
+                bucket = "high-risk"
+            elif anx in GPAI_ANNEXES:
+                bucket = "gpai"
+        c["regime_bucket"] = bucket
 
-        # ---- obligation_on
+        # ---- obligation_on (chunk-level operative subject)
         role = None
-        if ct == "article" and art is not None:
-            role = ROLE_TITLES.get(art)
-            if role is None:
-                m = ROLE_LEADIN.match(c["chunk_text"])
-                if m:
-                    role = m.group(1).lower().rstrip("s")
+        if ct == "article":
+            if num in OBL_OVERRIDES:
+                role = OBL_OVERRIDES[num]
+            else:
+                role = obligated_role(c["chunk_text"])
         c["obligation_on"] = role
 
-        # ---- date_in_force (date the provision applies, per Art 113)
+        # ---- date_in_force (EARLIEST date the provision applies, per Art 113;
+        #      obligations attaching via the Art 6(1) route apply later,
+        #      2027-08-02 — see docs/label-audit.md Part 5)
         date = None
         if ct in ("article", "definition"):
             if num.startswith("6(1)"):
@@ -775,7 +893,14 @@ def derive(chunks):
             else:
                 date = DATE_DEFAULT
         elif ct == "annex":
-            date = ANNEX_DATES.get(anx, DATE_DEFAULT)
+            if anx == "I":
+                date = None                # sole operative route is Art 6(1)
+                                           # (applies 2027-08-02) but Art
+                                           # 113(c)'s "corresponding
+                                           # obligations" scope is
+                                           # interpretive → NULL over guess
+            else:
+                date = ANNEX_DATES.get(anx, DATE_DEFAULT)
         c["date_in_force"] = date          # recitals: NULL (not operative text)
     return chunks
 
@@ -858,12 +983,14 @@ def stage_db(force=False):
             eli_url       TEXT,
             date_in_force TEXT,
             embedding     BLOB,
-            continued     INTEGER DEFAULT 0
+            continued     INTEGER DEFAULT 0,
+            regime_bucket TEXT
         );
         CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
         CREATE INDEX idx_article ON EmbeddingContent(article_num);
         CREATE INDEX idx_type ON EmbeddingContent(content_type);
         CREATE INDEX idx_tier ON EmbeddingContent(risk_tier);
+        CREATE INDEX idx_bucket ON EmbeddingContent(regime_bucket);
     """)
     rows = []
     for i, c in enumerate(chunks):
@@ -872,9 +999,9 @@ def stage_db(force=False):
                      c["chapter"], c["section"], c["article_num"], c["heading"],
                      c["heading_level"], c["chunk_text"], c["risk_tier"],
                      c["obligation_on"], c["eli_url"], c["date_in_force"],
-                     vec, c.get("continued", 0)))
+                     vec, c.get("continued", 0), c["regime_bucket"]))
     con.executemany("INSERT INTO EmbeddingContent VALUES "
-                    "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+                    "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
     con.executemany("INSERT INTO meta VALUES (?,?)", [
         ("celex_consolidated", CELEX_CONSOLIDATED),
         ("celex_oj", CELEX_OJ),
@@ -885,6 +1012,28 @@ def stage_db(force=False):
                     "Commission Decision 2011/833/EU"),
         ("numbering_note", "English consolidated text 02024R1689-20240712 is "
                            "identical to OJ 32024R1689; article numbering unchanged"),
+        ("schema_version", "2"),
+        ("risk_tier_semantics",
+         "Direct textual classification only: 5(1)=prohibited; 6(1)/6(2) and "
+         "Annex III=high (rebuttable per Art 6(3)). 'limited'/'minimal' are "
+         "reserved, never assigned — the Act's operative text never "
+         "classifies into those tiers. See docs/label-audit.md."),
+        ("regime_bucket_semantics",
+         "Structural/conventional regime association: prohibited-practices "
+         "(Art 5, Annex II), high-risk (Arts 6-49, Annexes I, III-IX), "
+         "transparency (Art 50), gpai (Arts 51-56, Annexes XI-XIII), "
+         "voluntary-codes (Art 95). Pre-v2 risk_tier population maps onto "
+         "these buckets."),
+        ("obligation_on_semantics",
+         "Chunk-level operative subject: the enum role in subject position "
+         "of a sentence's first shall/may. Two documented overrides: 27(4)="
+         "deployer, 57(7)=NULL. NULL for authority/Commission/AI-Office/"
+         "authorised-representative-bound, multi-role, or descriptive chunks."),
+        ("date_in_force_semantics",
+         "EARLIEST application date per Art 113 (not entry into force; not "
+         "universal application — Art 6(1)-route obligations attach from "
+         "2027-08-02). Annex I is NULL: its single-date assignment would be "
+         "interpretive."),
     ])
     con.commit()
     n = con.execute("SELECT COUNT(*) FROM EmbeddingContent").fetchone()[0]

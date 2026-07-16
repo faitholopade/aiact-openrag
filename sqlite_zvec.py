@@ -15,7 +15,7 @@ BATCH = 1000
 DIM = 1024
 
 FIELD_COLS = ["celex_id", "content_type", "chapter", "section", "article_num",
-              "heading", "chunk_text", "risk_tier", "obligation_on",
+              "heading", "chunk_text", "risk_tier", "regime_bucket", "obligation_on",
               "eli_url", "date_in_force"]
 
 
