@@ -69,7 +69,7 @@ provision belong to" — deliberately separate from "does this text classify".
 | Rule | Basis |
 |---|---|
 | Article 5 (all chunks), Annex II → `prohibited-practices` | Chapter II title "PROHIBITED AI PRACTICES"; Annex II serves Art 5(1)(h)(iii). |
-| Articles 6–49 (all chunks), Annexes I, III, IV–IX → `high-risk` | Chapter III title "HIGH-RISK AI SYSTEMS" (comprising exactly Arts 6–49); each annex is trigger list or operative content of a Chapter III provision (I ↔ 6(1); III ↔ 6(2); IV ↔ 11(1); V ↔ 47; VI/VII ↔ 43; VIII ↔ 49/71; IX ↔ 60). |
+| Articles 6–49 (all chunks), Annexes I, III, IV–IX → `high-risk` | Chapter III title "HIGH-RISK AI SYSTEMS" (comprising exactly Arts 6–49). The annexes are associated by structure and subject matter, not by chapter membership: Annexes I and III are the Art 6(1)/6(2) trigger lists; Annexes IV–VIII are documentation, conformity-assessment and registration material of the Chapter III regime (IV ↔ 11(1); V ↔ 47; VI/VII ↔ 43; VIII ↔ the Art 49 registration obligation, implemented through the Art 71 EU database — Art 71 itself sits in Chapter VIII); Annex IX concerns registration of Annex III high-risk systems tested in real-world conditions under Art 60, which sits in Chapter VI. `regime_bucket` records this structural/subject-matter association — it does not claim strict Chapter III membership for every annex. |
 | Article 50 → `transparency` | Chapter IV. Conventionally called "limited risk" — a Commission-taxonomy name, recorded here, not in `risk_tier`. |
 | Articles 51–56, Annexes XI–XIII → `gpai` | Chapter V title "GENERAL-PURPOSE AI MODELS"; the annexes are its operative content. |
 | Article 95 → `voluntary-codes` | Codes of conduct. Conventionally called "minimal risk"; same treatment as Art 50. |
@@ -149,7 +149,7 @@ date column cannot carry both; it carries the earliest.
 | Article 101 → `2026-08-02` | Art 113(b), exception clause. |
 | Article 6(1) chunk → `2027-08-02` | Art 113(c). Note: Art 113(c) extends to "the corresponding obligations in this Regulation"; *which* obligations correspond is interpretive, so only 6(1) itself is tagged. |
 | **Annex I → NULL** | Annex I's operative role is the Art 6(1) route (applies 2027-08-02), but the scope of Art 113(c)'s "corresponding obligations" is interpretive and Annex I is also referenced outside Chapter III (e.g. Art 2(2) scope). No single date is unambiguous. |
-| Other annexes: II → `2025-02-02`; XI, XII, XIII → `2025-08-02`; III–X → `2026-08-02` | An annex has no operative force independent of its governing article: II serves Art 5 (Ch II); XI–XIII serve Ch V. Annexes III–IX serve Chapter III provisions that apply generally from the default date (earliest application; the 6(1)-route cases attach later). |
+| Other annexes: II → `2025-02-02`; XI, XII, XIII → `2025-08-02`; III–X → `2026-08-02` | An annex has no operative force independent of its governing article: II serves Art 5 (Ch II); XI–XIII serve Ch V. Annexes III–VIII serve provisions of the Chapter III high-risk regime; Annex IX serves the Art 60 real-world-testing framework (Chapter VI). All of those governing provisions apply generally from the default date, so `2026-08-02` remains correct under the earliest-application semantics (the 6(1)-route cases attach later). |
 | Recitals → NULL | Recitals are not operative and have no application date. |
 
 ## 5. Known consequences of these rules (read before filing a bug)
